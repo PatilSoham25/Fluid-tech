@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | FluidTech</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/contact.css">
+
+  <link rel="icon" href="/assest/images/fluid_tech_logo-removebg-preview.png">
+  
+</head>
+<body>
+    <div id="header"></div>
+
+    <header class="page-hero">
+    <div class="container">
+      <div class="hero-content reveal-up">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a> 
+          <span class="separator">/</span> 
+          <span>Contact Us</span>
+        </div>
+        <h1>Get in <span class="highlight">Touch</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-section">
+    <div class="container">
+      
+      <div class="section-header reveal-up">
+        <span class="subtitle">Reach Out</span>
+        <h2 class="main-title">We'd Love to Hear <span class="text-highlight">From You</span></h2>
+        <div class="accent-line"></div>
+      </div>
+
+      <div class="contact-card reveal-up" style="transition-delay: 0.2s;">
+        
+        <div class="contact-info">
+          <div style="background: linear-gradient(135deg, var(--brand-primary) 0%, #0c386d 100%);">
+            <h3>Contact Information</h3>
+            <p>Fill out the form, or reach out to us directly through the channels below. We typically respond within a few hours.</p>
+            
+            <ul class="info-list">
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                <div class="info-text">
+                  +91 72619 62201 <br>
+                  +91 76248 57496
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-text">
+                  fluidtechautomation@gmail.com <br>
+                  fluidtechautomationpne@gmail.com
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-text">
+                  Alok Nagari Building, Flat No 19, Jaydeep Chowk. Near by Chaitanya Chowk, Warje, Malwadi <br>
+                  Pune – 411 058, Maharashtra
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form id="contactForm">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                <input type="text" id="userName" class="form-control" placeholder="Name" required>
+                </div>
+                
+                <div class="form-group">
+                <input type="tel" id="userPhone" class="form-control" placeholder="Phone Number (10 digits)" required>
+                </div>
+                
+                <div class="form-group">
+                <input type="email" id="userEmail" class="form-control" placeholder="Email" required>
+                </div>
+                
+                <div class="form-group">
+                <select id="userTopic" class="form-control" required>
+                    <option value="" disabled selected>Select a topic</option>
+                    <option value="Sales Inquiry">Sales Inquiry</option>
+                    <option value="Technical Support">Technical Support</option>
+                    <option value="Maintenance & AMC">Maintenance & AMC</option>
+                    <option value="Other">Other</option>
+                </select>
+                </div>
+                
+                <div class="form-group full-width">
+                <textarea id="userMessage" class="form-control" placeholder="Message" required></textarea>
+                </div>
+
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                Send to WhatsApp <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+            </button>
+            </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="location-hours-grid">
+      
+      <!-- 1. Map Section -->
+      <!-- The 't=k' parameter in the URL forces Satellite View -->
+      <div class="map-container reveal-up">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3158.5089432220766!2d73.7936667!3d18.470166699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDI4JzEyLjYiTiA3M8KwNDcnMzcuMiJF!5e1!3m2!1sen!2sin!4v1781864918236!5m2!1sen!2sin" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+      </div>
+
+      <!-- 2. Business Hours Card -->
+      <div class="hours-card reveal-up" style="transition-delay: 0.2s;">
+        
+        <div class="hours-header">
+          <h3>Business Hours</h3>
+          <!-- ID added for JavaScript to update dynamically -->
+          <div id="storeStatusBadge" class="status-badge open">
+            <span style="color: green;" class="dot"></span>
+            <span id="storeStatusText">Open Now</span>
+          </div>
+        </div>
+
+        <div class="schedule-list">
+          <div class="schedule-row">
+            <span style="color: #0c386d;">Monday – Friday</span>
+            <strong style="color: #0c386d;">9:30 AM to 6:30 PM</strong>
+          </div>
+          
+          <hr class="divider">
+          
+          <div class="schedule-row">
+            <span style="color: #0c386d;">Saturday - Sunday</span>
+            <strong style="color: #0c386d;" class="text-red">Closed</strong>
+          </div>
+        </div>
+
+        <div class="emergency-box">
+          <i class="fa-solid fa-headset"></i>
+          <p>24/7 Emergency support available via WhatsApp for our AMC clients.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="/contact.js"></script>
+    <script src="/main.js"></script>
+</body>
+</html>

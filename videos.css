@@ -1,0 +1,422 @@
+:root {
+      --primary-cyan: #00a8ff;   /* Matches the "Home" link color */
+      --gallery-blue: #2b6cb0;   /* Matches the "Gallery" text color */
+      --text-white: #ffffff;
+      --text-muted: #cbd5e1;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: #333;
+      line-height: 1.6;
+    }
+
+/* =========================================
+   2. HERO BANNER SECTION
+   ========================================= */
+/* =========================================
+   PRODUCT VIDEOS HEADER & SLIDER
+========================================= */
+.page-hero {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  padding: 100px 0;
+  text-align: center; /* Centers the title */
+  color: var(--white);
+  overflow: hidden;
+  background-color: #0c234b; /* Fallback color */
+}
+
+/* --- Image Slider --- */
+.header-bg-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.header-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.header-slide.active {
+  opacity: 1;
+}
+
+/* --- Gradient Overlay --- */
+.header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  /* Retained your exact gradient from the prompt */
+  /* background: linear-gradient(
+    to right, 
+    rgba(12, 35, 75, 0.95) 0%, 
+    rgba(20, 60, 115, 0.85) 100%
+  ); */
+}
+
+/* --- Content Container --- */
+.header-container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+/* --- Breadcrumbs --- */
+.breadcrumbs {
+  position: absolute;
+  top: -20px;
+  left: 15px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.5px;
+}
+
+.breadcrumbs a {
+  color: var(--primary-cyan);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.breadcrumbs .separator {
+  margin: 0 10px;
+  color: #cbd5e1;
+  opacity: 0.7;
+}
+
+/* --- Typography --- */
+.page-hero h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin: 40px 0 15px 0; /* Margin pushes it down so it doesn't overlap breadcrumbs */
+  letter-spacing: -1px;
+}
+
+.page-hero h1 .highlight {
+  color: var(--dark-cyan);
+}
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+========================================= */
+@media (max-width: 768px) {
+  .page-hero { padding: 80px 0; min-height: 300px; }
+  .page-hero h1 { font-size: 3rem; margin-top: 30px; }
+  .breadcrumbs { top: -10px; }
+}
+
+@media (max-width: 576px) {
+  .page-hero { padding: 60px 0; min-height: 280px; }
+  .page-hero h1 { font-size: 2.2rem; margin-top: 25px; }
+  .breadcrumbs { top: 0px; left: 10px; font-size: 0.85rem; }
+}
+
+/* =========================================
+   3. VIDEO SECTION HEADER
+   ========================================= */
+.video-section {
+  background: radial-gradient(circle at top, #f0f7ff 0%, #ffffff 80%);
+  padding: 100px 0;
+  min-height: 600px;
+}
+
+.section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.subtitle {
+  color: var(--primary-cyan);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.main-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.text-highlight {
+  color: var(--primary-cyan);
+}
+
+.accent-line {
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary-cyan);
+  border-radius: 2px;
+  margin-bottom: 25px;
+}
+
+.header-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   4. VIDEO CARDS & GRID
+   ========================================= */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+/* Base Card */
+.video-card {
+  background-color: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 168, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 168, 255, 0.12);
+}
+
+/* Thumbnail Area */
+.video-thumb-wrap {
+  position: relative;
+  height: 240px;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+.video-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-card:hover .video-thumb-wrap img {
+  transform: scale(1.05);
+}
+
+/* Dark Overlay */
+.video-thumb-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+}
+
+.video-card:hover .video-thumb-overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Category Tag */
+.video-category-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #0c3c5f;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+/* Play Button */
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65px;
+  height: 65px;
+  background-color: var(--primary-cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px rgba(0, 168, 255, 0.25);
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.video-play-btn i {
+  color: var(--white);
+  font-size: 20px;
+}
+
+.video-card:hover .video-play-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background-color: #0096e6;
+  box-shadow: 0 0 0 10px rgba(0, 168, 255, 0.15);
+}
+
+/* Card Body Text */
+.video-card-body {
+  padding: 25px;
+}
+
+.video-card-body h5 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.video-card-body p {
+  color: #2b6cb0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   5. VIDEO MODAL POPUP
+   ========================================= */
+.video-modal {
+  display: none; 
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9); 
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 1000px;
+  aspect-ratio: 16 / 9; 
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.close-modal {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: rgba(255,255,255,0.7);
+  font-size: 35px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  z-index: 10000;
+}
+
+.close-modal:hover {
+  color: var(--primary-cyan);
+  transform: scale(1.1);
+}
+
+/* =========================================
+   6. SCROLL ANIMATIONS (Reveal Up & Delays)
+   ========================================= */
+.reveal, 
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active, 
+.reveal-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional Staggered Delays for Grid items */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* =========================================
+   7. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 992px) {
+  .page-hero h1 { font-size: 3.5rem; }
+  .video-thumb-wrap { height: 220px; }
+}
+
+@media (max-width: 768px) {
+  .page-hero h1 { font-size: 3rem; }
+  .main-title { font-size: 2.5rem; }
+  .video-play-btn { width: 55px; height: 55px; }
+}
+
+@media (max-width: 576px) {
+  .page-hero { min-height: 280px; padding: 60px 0; }
+  .page-hero h1 { font-size: 2.2rem; }
+  .main-title { font-size: 2rem; }
+  .video-card-body { padding: 20px; }
+  .video-thumb-wrap { height: 200px; }
+  .close-modal { top: 15px; right: 20px; font-size: 30px; }
+}
