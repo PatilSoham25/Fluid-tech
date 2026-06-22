@@ -190,276 +190,133 @@ html, body {
 }
 
 
-/* =========================================
-   HERO SECTION STYLES
-========================================= */
+/* Hero Section Background */
 .hero-section {
-  position: relative;
-  width: 100%;
-  min-height: 60vh;
-  padding: 0px 80px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background-color: #04101e; /* Deep navy fallback */
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    /* Replace with your actual industrial background image path */
+    background: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
-/* --- Background Image Slider --- */
-.hero-bg-slider {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  background-color: #04101e; /* Keeps a dark background behind the image */
-}
-
-.bg-slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  /* Use 'contain' to see the 100% full uncropped image, 
-     or use 'cover' if you want it to fill the screen without leaving empty borders */
-  object-fit: cover; 
-  background-position: center;
-  opacity: 0;
-  /* Removed the transform: scale(1.05) that was causing the zoom */
-  transition: opacity 1.5s ease-in-out; 
-}
-
-.bg-slide.active {
-  opacity: 1;
-  /* Removed the transform: scale(1) */
-}
-
-/* --- Simple Light-Dark Overlay --- */
+/* Dark Overlay for Text Contrast */
 .hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  /* A simple semi-transparent dark color. 
-     Change 0.4 to 0.2 if you want it even lighter! */
-  background: rgba(0, 0, 0, 0.4); 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(40, 50, 60, 0.7); /* Adjust opacity as needed */
+    z-index: 1;
 }
 
-/* --- Hero Content --- */
-.hero-content {
-  position: relative;
-  z-index: 3;
-  padding-top: 80px; /* Accounts for navbar */
-  padding-bottom: 60px;
+/* Main Container Layout */
+.hero-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    gap: 50px;
 }
 
-.hero-text-wrap {
-  color: #ffffff;
+/* Image Wrapper */
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 16px;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  margin-bottom: 1.5rem;
-  backdrop-filter: blur(4px);
+.hero-image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    filter: drop-shadow(0px 15px 15px rgba(0,0,0,0.5));
 }
 
-.hero-badge i {
-  color: #00ffcc; /* Mint green check */
+/* The Bouncy Effect Animation */
+.bouncy-product {
+    animation: bounce 3s ease-in-out infinite;
 }
 
-.hero-title {
-  font-size: 4.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  letter-spacing: -1px;
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
 }
 
-/* Cyan to Mint Green Text Gradient from your image */
-.highlight-gradient {
-  background: linear-gradient(90deg, #00b4d8, #00ffcc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
+/* Text Content Wrapper */
+.hero-text-wrapper {
+    flex: 1;
+    color: #ffffff;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
-.hero-subtitle {
-  font-size: 1.15rem;
-  color: #a0aec0; /* Soft grey text */
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-  max-width: 90%;
+.hero-text-wrapper h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
 }
 
-/* --- Buttons --- */
-.hero-cta-group {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.btn-primary-custom {
-  background: linear-gradient(90deg, #1c5ba6, #00b4d8);
-  color: #fff !important;
-  border: none;
-  padding: 14px 32px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.btn-primary-custom:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 180, 216, 0.4);
-}
-
-.btn-outline-custom {
-  background: transparent;
-  color: #fff !important;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  padding: 12px 32px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: all 0.3s;
-}
-
-.btn-outline-custom:hover {
-  border-color: #00ffcc;
-  color: #00ffcc !important;
-  background: rgba(0, 255, 204, 0.05);
-}
-
-/* --- Animations --- */
-.fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUpAnim 0.8s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.animate-delay-1 { animation-delay: 0.2s; }
-.animate-delay-2 { animation-delay: 0.4s; }
-.animate-delay-3 { animation-delay: 0.6s; }
-.animate-delay-4 { animation-delay: 0.8s; }
-.animate-delay-5 { animation-delay: 1.0s; }
-
-@keyframes fadeUpAnim {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- Scroll Mouse Indicator --- */
-.hero-scroll-hint {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-
-.scroll-mouse {
-  width: 30px;
-  height: 50px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-radius: 20px;
-  position: relative;
-}
-
-.scroll-wheel {
-  width: 4px;
-  height: 8px;
-  background: #00ffcc;
-  border-radius: 2px;
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: scrollWheel 1.5s infinite;
-}
-
-@keyframes scrollWheel {
-  0% { top: 10px; opacity: 1; }
-  100% { top: 25px; opacity: 0; }
-}
-
-/* =========================================
-   RESPONSIVE DESIGN (Tablets & Mobile)
-   ========================================= */
-
-/* For Tablets (up to 992px) */
-@media (max-width: 992px) {
-  .hero-section { padding: 0px 40px; } /* Reduce side padding */
-  .hero-title { font-size: 3.5rem; }
-}
-
-/* For Standard Mobile/Tablets (up to 768px) */
-@media (max-width: 768px) {
-  .hero-title { font-size: 3rem; }
-  .hero-subtitle { font-size: 1rem; max-width: 100%; }
-  .hero-text-wrap { text-align: center; }
-  .hero-badge { 
-    margin: 0 auto 1.5rem auto; 
-    display: flex; 
-    width: fit-content; 
-  }
-  .hero-cta-group { justify-content: center; }
-}
-
-/* For Small Mobile Screens (up to 576px) */
-@media (max-width: 576px) {
-  .hero-section { 
-    padding: 0px 20px; /* Crucial: Minimal padding for phones */
-    min-height: 100vh;
-  }
-  .hero-content {
-    padding-top: 60px; /* Adjust if it hits your mobile navbar */
-  }
-  .hero-badge { 
-    font-size: 0.8rem; 
-    padding: 6px 12px; 
-  }
-  .hero-title { 
-    font-size: 2.2rem; /* Much smaller title so it fits */
-    margin-bottom: 1rem;
-  }
-  .hero-subtitle { 
-    font-size: 0.95rem; 
+.hero-text-wrapper p {
+    font-size: 1.1rem;
     line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-  
-  /* Make buttons full width on small phones */
-  .hero-cta-group { 
-    flex-direction: column; 
-    gap: 12px; 
-    width: 100%;
-  }
-  .btn-primary-custom, 
-  .btn-outline-custom {
-    width: 100%;
-    text-align: center;
-    padding: 14px 20px;
-  }
-  
-  /* Push scroll hint closer to bottom */
-  .hero-scroll-hint { 
-    bottom: 20px; 
-  }
+    margin-bottom: 30px;
+    max-width: 600px;
+    color: #e0e0e0;
+}
+
+/* Button Styling */
+.know-more-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #ffffff;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.know-more-btn:hover {
+    background: #ffffff;
+    color: #333333;
+}
+
+/* Responsive Design for Tablets and Mobile */
+@media (max-width: 991px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .hero-text-wrapper {
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero-text-wrapper h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-image-wrapper img {
+        max-height: 350px;
+    }
 }
 
 /* --- Layout --- */

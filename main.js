@@ -44,25 +44,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ===============================================
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Background Image Slider Logic
-  const slides = document.querySelectorAll('.bg-slide');
-  let currentSlide = 0;
-  const slideInterval = 5000; // 5 seconds per image
+// Array of 6 products for the auto-slider
+const products = [
+    {
+        title: "Positive Displacement Flow Meter",
+        description: "Available in Carbon Steel and Stainless Steel with end connection flanged end to raised face. Visual search results available in Carbon Steel and Stainless Steel with end connection flanged end to raised face.",
+        image: "/assest/images/slider-1.jpeg"
+    },
+    {
+        title: "Chemical Flow Meter",
+        description: "High-performance industrial valves designed for precise flow control in demanding environments. Available in multiple configurations.",
+        image: "/assest/images/slider-2.jpeg" 
+    },
+    {
+        title: "Fuel Consumption Monitoring System",
+        description: "Durable structural steel connectors engineered for maximum load-bearing capacity and seamless integration into large-scale frameworks.",
+        image: "/assest/images/slider-3.jpeg"
+    },
+    {
+        title: "Tanker Unloading System",
+        description: "Custom heavy-duty iron gate fabrication work offering superior security and long-lasting durability for industrial properties.",
+        image: "/assest/images/slider-4.jpeg"
+    },
+    {
+        title: "Coolant Dispensing System",
+        description: "Industrial grade heavy-duty screws and fasteners, providing high tensile strength for robust structural integrity.",
+        image: "/assest/images/slider-5.jpeg"
+    },
+    {
+        title: "Oil Dispensing System",
+        description: "Premium fabrication services for industrial roofing sheds, providing excellent weather resistance and structural stability.",
+        image: "/assest/images/slider-6.jpeg"
+    }
+];
 
-  if(slides.length > 0) {
-    setInterval(() => {
-      // Remove active class from current slide
-      slides[currentSlide].classList.remove('active');
-      
-      // Move to next slide, loop back to 0 if at the end
-      currentSlide = (currentSlide + 1) % slides.length;
-      
-      // Add active class to new slide
-      slides[currentSlide].classList.add('active');
-    }, slideInterval);
-  }
-});
+// DOM Elements
+const sliderTitle = document.getElementById('slider-title');
+const sliderDesc = document.getElementById('slider-desc');
+const sliderImage = document.getElementById('slider-image');
+
+let currentIndex = 0;
+
+// Function to update the slider content
+function updateSlider() {
+    // Fade out effect before changing content (optional smooth transition)
+    sliderImage.style.opacity = '0.5';
+    
+    setTimeout(() => {
+        // Update content
+        sliderTitle.textContent = products[currentIndex].title;
+        sliderDesc.textContent = products[currentIndex].description;
+        sliderImage.src = products[currentIndex].image;
+        sliderImage.alt = products[currentIndex].title;
+        
+        // Fade back in
+        sliderImage.style.opacity = '1';
+    }, 200); // Small delay to allow fade effect
+
+    // Move to the next index, loop back to 0 if at the end
+    currentIndex = (currentIndex + 1) % products.length;
+}
+
+// Set the slider to auto-play every 5 seconds (5000 milliseconds)
+setInterval(updateSlider, 5000);
 
 // =================================================
 
