@@ -104,14 +104,13 @@
 }
 
 .breadcrumbs a {
-  color: var(--primary-cyan, #00a8ff);
+  color: #e0f2fe;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .breadcrumbs a:hover {
-  color: var(--text-white, #ffffff);
-  text-decoration: underline;
+  color: #2b6cb0;
 }
 
 .breadcrumbs .separator {

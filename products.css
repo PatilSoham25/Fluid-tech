@@ -81,13 +81,13 @@ body {
 }
 
 .breadcrumb a {
-  color: white;
+  color: #e0f2fe;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .breadcrumb a:hover {
-  color: #e0f2fe;
+  color: #0056b3;
 }
 
 /* Typography */
